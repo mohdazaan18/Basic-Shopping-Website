@@ -1,11 +1,10 @@
-import React, { useState } from 'react'
+import React from 'react'
 
-const Item = ({item, setCart}) => {
+const Item = ({item, cart, setCart}) => {
 
-    const [count, setCount] = useState(0);
+    const cartCount = cart.find(c => c.name === item.name)?.count ?? 0;
 
     function incHandler(){
-        setCount(prev => prev+1);
         setCart(prev => (prev.find(i => i.name===item.name)) ?  prev.map(c => {
             if(c.name === item.name){
                 return {
@@ -20,9 +19,7 @@ const Item = ({item, setCart}) => {
     }
 
     function decHandler(){
-        if(count<=0) return;
-        setCount(prev => prev-1);
-        
+        if(cartCount===0) return;
         setCart(prev => prev.map(c => {
             if(c.name === item.name){
                 return {
@@ -37,15 +34,20 @@ const Item = ({item, setCart}) => {
     }
 
   return (
-    <div className='flex flex-col items-center rounded-2xl bg-violet-50 shadow-2xl gap-4 py-6 border'>
+    <div className='flex flex-col items-center rounded-2xl shadow-2xl gap-4 py-6 border'>
         <p className='text-lg font-semibold'>{item.name}</p>
         <p className='text-md opacity-50'>{item.description}</p>
         <p className='font-semibold text-lg'>${item.price}</p>
+        {
+        cartCount > 0 ? 
         <div className='flex gap-3 items-center'>
             <button onClick={() => decHandler()} className='rounded-full text-white text-xl bg-violet-500 w-7'>-</button>
-                <p className='text-2xl font-semibold'>{count}</p>
+                <p className='text-2xl font-semibold'>{cartCount}</p>
             <button onClick={incHandler} className='rounded-full text-white text-xl bg-violet-500 w-7'>+</button>
         </div>
+        :
+        <button onClick={incHandler} className='px-4 py-2 bg-yellow-300 rounded-2xl font-semibold'>Add to Cart</button>
+        }
     </div>
   )
 }

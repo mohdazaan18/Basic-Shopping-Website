@@ -16,8 +16,8 @@ const App = () => {
     <div>
       <Navbar cart={cart}/>
       <Routes>
-        <Route path='/' element={<Items items={items} setCart={setCart}/>} />
-        <Route path='/cart' element={<Cart cart={cart}/>} />
+        <Route path='/' element={<Items items={items} cart={cart} setCart={setCart}/>} />
+        <Route path='/cart' element={<Cart cart={cart} setCart={setCart}/>} />
       </Routes>
     </div>
   )
