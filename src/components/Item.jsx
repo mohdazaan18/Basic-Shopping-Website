@@ -9,13 +9,12 @@ const Item = ({item, cart, setCart}) => {
             if(c.name === item.name){
                 return {
                     ...c,
-                    price : c.price + item.price,
                     count : c.count+1
                 }
             }
             return c;
             }
-        ) : [...prev, { name : item.name, description : item.description, price : item.price, count : 1}]);
+        ) : [...prev, { name : item.name, price : item.price, count : 1}]);
     }
 
     function decHandler(){
@@ -24,7 +23,6 @@ const Item = ({item, cart, setCart}) => {
             if(c.name === item.name){
                 return {
                     ...c,
-                    price : c.price - item.price,
                     count : c.count-1
                 }
             }
@@ -34,20 +32,24 @@ const Item = ({item, cart, setCart}) => {
     }
 
   return (
-    <div className='flex flex-col items-center rounded-2xl shadow-2xl gap-4 py-6 border'>
-        <p className='text-lg font-semibold'>{item.name}</p>
-        <p className='text-md opacity-50'>{item.description}</p>
-        <p className='font-semibold text-lg'>${item.price}</p>
-        {
-        cartCount > 0 ? 
-        <div className='flex gap-3 items-center'>
-            <button onClick={() => decHandler()} className='rounded-full text-white text-xl bg-violet-500 w-7'>-</button>
-                <p className='text-2xl font-semibold'>{cartCount}</p>
-            <button onClick={incHandler} className='rounded-full text-white text-xl bg-violet-500 w-7'>+</button>
+    <div className='flex flex-col gap-2'>
+        <div className='flex flex-col items-center rounded-2xl gap-4 py-6 border'>
+            <p className='text-lg font-semibold'>{item.name}</p>
+            <p className='text-md opacity-50'>{item.description}</p>
+            <p className='font-semibold text-lg'>${item.price}</p>
         </div>
-        :
-        <button onClick={incHandler} className='px-4 py-2 bg-yellow-300 rounded-2xl font-semibold'>Add to Cart</button>
-        }
+        <div className='flex justify-center'>
+            {
+            cartCount > 0 ? 
+            <div className='flex gap-3 items-center'>
+                <button onClick={() => decHandler()} className='rounded-full text-white text-xl bg-violet-500 w-7'>-</button>
+                    <p className='text-2xl font-semibold'>{cartCount} in cart</p>
+                <button onClick={incHandler} className='rounded-full text-white text-xl bg-violet-500 w-7'>+</button>
+            </div>
+            :
+            <button onClick={incHandler} className='px-4 py-2 bg-yellow-300 rounded-2xl font-semibold'>Add to Cart</button>
+            }
+        </div>
     </div>
   )
 }
